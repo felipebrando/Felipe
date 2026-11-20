@@ -316,6 +316,14 @@ details.more summary { cursor: pointer; color: var(--muted); }
     <div class="proj-grid" id="proj-grid"><p class="skeleton">Os projetos aparecem quando o cockpit conecta.</p></div>
   </section>
 
+  <section class="panel" aria-labelledby="ad-title">
+    <div class="panel-head">
+      <h2 id="ad-title">Criativos na Meta · 7 dias</h2>
+      <span class="src">Por anúncio · o melhor de cada projeto aparece marcado</span>
+    </div>
+    <div id="anuncios" style="overflow-x:auto"><p class="skeleton">A tabela aparece quando o cockpit conecta.</p></div>
+  </section>
+
   <div class="launch-grid">
     <section class="panel" aria-labelledby="go-title">
       <div class="panel-head"><h2 id="go-title">Conteúdo e publicação</h2><span class="src">Formulários n8n</span></div>
@@ -513,6 +521,26 @@ details.more summary { cursor: pointer; color: var(--muted); }
       kpi('Custo por assinante ICAO', i.custoPorAssinante == null ? '—' : brl(i.custoPorAssinante), 'anúncios ICAO ' + brl(i.gastoAds7) + ' em 7 dias', 'sm');
   }
 
+  /* ---------- criativos ---------- */
+  function renderAnuncios(list) {
+    var el = document.getElementById('anuncios');
+    if (!list || !list.length) { el.innerHTML = '<p class="note">Nenhum anúncio da Meta gastou nos últimos 7 dias.</p>'; return; }
+    var NOME = { icao: 'ICAO', dream: 'Dream', coach: 'Coach', blm: 'BLM', brando: 'Brando', outros: 'Outros' };
+    var TIPO = { lead: 'leads', cadastro: 'cadastros', compra: 'compras' };
+    var best = {};
+    list.forEach(function (a) {
+      if (a.custoPorResultado == null) return;
+      if (!best[a.projeto] || a.custoPorResultado < best[a.projeto].custoPorResultado) best[a.projeto] = a;
+    });
+    var pc = function (x) { return x == null ? '—' : (x * 100).toFixed(1).replace('.', ',') + '%'; };
+    el.innerHTML = '<table class="tbl"><tr><th>Anúncio</th><th>Projeto</th><th>Gasto</th><th>Cliques</th><th>CTR</th><th>Custo/clique</th><th>Resultado</th><th>Custo/res.</th></tr>' +
+      list.map(function (a) {
+        var r = a.resultados || {}, n = r[a.tipoResultado] || 0;
+        var top = best[a.projeto] === a;
+        return '<tr><td class="name" title="' + esc(a.campanha) + '">' + esc(a.anuncio) + (top ? '<span class="flag" style="background:var(--ok-bg);color:var(--ok)">melhor</span>' : '') + '</td><td>' + esc(NOME[a.projeto] || a.projeto) + '</td><td>' + brl(a.gasto) + '</td><td>' + fmt(a.cliques) + '</td><td>' + pc(a.ctr) + '</td><td>' + (a.cpc == null ? '—' : brl(a.cpc)) + '</td><td>' + fmt(n) + ' ' + (TIPO[a.tipoResultado] || '') + '</td><td>' + (a.custoPorResultado == null ? '—' : brl(a.custoPorResultado)) + '</td></tr>';
+      }).join('') + '</table>';
+  }
+
   /* ---------- ICAO ---------- */
   function renderIcao(p, s, origens, geradoEm) {
     if (!p) return;
@@ -672,6 +700,7 @@ details.more summary { cursor: pointer; color: var(--muted); }
     renderMoney(d.stripe, d.projetos, d.adsOutros);
     renderIcao((d.projetos || []).filter(function (p) { return p.id === 'icao'; })[0], d.stripe, d.icaoOrigens, d.geradoEm);
     renderProjetos(d.projetos, d.ciclo);
+    renderAnuncios(d.anuncios);
     var when = new Date(d.geradoEm);
     document.getElementById('updated').textContent = 'Atualizado ' + when.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 
