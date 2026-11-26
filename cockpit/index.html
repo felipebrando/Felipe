@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Cockpit BLM</title>
+<title>Cockpit Brando Venture Studio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -246,8 +246,8 @@ details.more summary { cursor: pointer; color: var(--muted); }
 <div class="wrap">
   <header class="top">
     <div>
-      <div class="eyebrow">BLM Group · painel de bordo</div>
-      <h1>Cockpit BLM</h1>
+      <div class="eyebrow">Brando Venture Studio · painel de bordo</div>
+      <h1>Cockpit Brando Venture Studio</h1>
     </div>
     <div class="meta">
       <span id="updated">Carregando dados…</span>
@@ -260,7 +260,7 @@ details.more summary { cursor: pointer; color: var(--muted); }
   <section class="panel" aria-labelledby="todo-title">
     <div class="panel-head">
       <h2 id="todo-title">O que fazer agora</h2>
-      <span class="src">Em ordem de prioridade · recalculado a cada atualização</span>
+      <span class="src">Ações mantidas pelo Mark + alertas dos números · quem faz e prazo em cada linha</span>
     </div>
     <ol class="todo" id="todo"><li><span class="skeleton">As prioridades aparecem quando o cockpit conecta.</span></li></ol>
   </section>
@@ -268,7 +268,7 @@ details.more summary { cursor: pointer; color: var(--muted); }
   <section class="panel" aria-labelledby="money-title">
     <div class="panel-head">
       <h2 id="money-title">Dinheiro</h2>
-      <span class="src" id="money-src">Stripe (ICAO + Dream) · anúncios Meta e Google</span>
+      <span class="src" id="money-src">Stripe (ICAO + Lucid) · anúncios Meta e Google</span>
     </div>
     <div class="kpis six" id="money"><div class="kpi"><span class="l">Carregando…</span><span class="v">—</span></div></div>
   </section>
@@ -330,7 +330,7 @@ details.more summary { cursor: pointer; color: var(--muted); }
       <div class="group" id="launch-content"><p class="skeleton">Os atalhos aparecem quando o cockpit conecta.</p></div>
     </section>
     <section class="panel" aria-labelledby="go2-title">
-      <div class="panel-head"><h2 id="go2-title">Dream Stickers · vídeos</h2><span class="src">Formulários n8n</span></div>
+      <div class="panel-head"><h2 id="go2-title">Lucid Wrist · vídeos</h2><span class="src">Formulários n8n</span></div>
       <div class="group" id="launch-dream"><p class="skeleton">Os atalhos aparecem quando o cockpit conecta.</p></div>
     </section>
     <section class="panel" aria-labelledby="go3-title">
@@ -496,7 +496,7 @@ details.more summary { cursor: pointer; color: var(--muted); }
     el.innerHTML = list.map(function (a) {
       return '<li class="' + esc(a.nivel) + '"><span class="n"></span><span><span class="tt">' + esc(a.titulo) + '</span><br><span class="why">' + esc(a.porque) + '</span></span>' +
         '<span class="meta"><span class="prj">' + esc(a.projeto) + '</span><span class="lvl ' + esc(a.nivel) + '">' + (LV[a.nivel] || a.nivel) + '</span>' +
-        (a.link ? '<a class="mini" href="' + esc(a.link) + '" target="_blank" rel="noopener">abrir ↗</a>' : '') + '</span></li>';
+        (a.quem ? '<span class="prj">' + esc(a.quem) + (a.prazo ? ' · ' + esc(a.prazo) : '') + '</span>' : '') + (a.link ? '<a class="mini" href="' + esc(a.link) + '"' + (String(a.link).charAt(0) === '#' ? '' : ' target="_blank" rel="noopener"') + '>abrir ↗</a>' : '') + '</span></li>';
     }).join('');
   }
 
@@ -514,7 +514,7 @@ details.more summary { cursor: pointer; color: var(--muted); }
     var i = s.icao || {}, dr = s.dream || {};
     el.innerHTML =
       kpi('Disponível no Stripe', brl(s.disponivel), 'a receber ' + brl(s.aReceber), 'sm') +
-      kpi('Receita · 30 dias', brl(s.receita30), 'ICAO ' + brl(i.receita30) + ' · Dream ' + brl(dr.receita30), 'sm') +
+      kpi('Receita · 30 dias', brl(s.receita30), 'ICAO ' + brl(i.receita30) + ' · Lucid ' + brl(dr.receita30), 'sm') +
       kpi('Assinantes ICAO', fmt(i.ativas), (i.cancelando ? fmt(i.cancelando) + ' cancelando · ' : '') + 'MRR ' + brl(i.mrr)) +
       kpi('Novos assinantes · 7 dias', fmt(i.novas7), fmt(i.novas30) + ' em 30 dias') +
       kpi('Anúncios · 7 dias', brl(ads), 'todos os projetos, Meta + Google', 'sm') +
@@ -525,7 +525,7 @@ details.more summary { cursor: pointer; color: var(--muted); }
   function renderAnuncios(list) {
     var el = document.getElementById('anuncios');
     if (!list || !list.length) { el.innerHTML = '<p class="note">Nenhum anúncio da Meta gastou nos últimos 7 dias.</p>'; return; }
-    var NOME = { icao: 'ICAO', dream: 'Dream', coach: 'Coach', blm: 'BLM', brando: 'Brando', outros: 'Outros' };
+    var NOME = { icao: 'ICAO', dream: 'Lucid', coach: 'Coach', blm: 'Venture', brando: 'Guitarras', outros: 'Outros' };
     var TIPO = { lead: 'leads', cadastro: 'cadastros', compra: 'compras' };
     var best = {};
     list.forEach(function (a) {
@@ -587,13 +587,13 @@ details.more summary { cursor: pointer; color: var(--muted); }
   /* ---------- prospects ---------- */
   var PR = { data: null, tab: null };
   var PR_STATUS = [['novo', 'Novo'], ['convite', 'Convite enviado'], ['conectado', 'Conectado'], ['conversa', 'Em conversa'], ['descartado', 'Descartar']];
-  var PR_LABEL = { BLM: 'BLM · investidores', Brando: 'Brando · música', ICAO: 'ICAO · aviação' };
+  var PR_LABEL = { Venture: 'Venture · apps e investidores', ICAO: 'ICAO · aviação', Coach: 'Coach · professores', Lucid: 'Lucid · sonhos', Brando: 'Guitarras · venda' };
   try { PR.tab = localStorage.getItem('cockpit_pr_tab'); } catch (e) {}
 
   function renderProspects(p) {
     PR.data = p || { porProjeto: {}, contagem: {} };
-    var projs = ['BLM', 'Brando', 'ICAO'];
-    if (!PR.tab || projs.indexOf(PR.tab) === -1) PR.tab = 'Brando';
+    var projs = ['Venture', 'ICAO', 'Coach', 'Lucid', 'Brando'];
+    if (!PR.tab || projs.indexOf(PR.tab) === -1) PR.tab = 'Venture';
     document.getElementById('pr-tabs').innerHTML = projs.map(function (k) {
       var n = (PR.data.porProjeto[k] || []).filter(function (x) { return x.status === 'novo'; }).length;
       return '<button type="button" role="tab" class="tab" id="tab-' + k + '" aria-selected="' + (k === PR.tab) + '" data-k="' + k + '">' + esc(PR_LABEL[k] || k) + '<span class="num">' + n + '</span></button>';
