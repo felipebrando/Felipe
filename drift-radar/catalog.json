@@ -1,0 +1,1350 @@
+{
+ "name": "Drift Radar catalog",
+ "updated": "2026-11-28",
+ "sources": {
+  "heygen": "https://developers.heygen.com/endpoint-version-comparison",
+  "anthropic": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+  "openai": "https://developers.openai.com/api/docs/deprecations",
+  "meta": "https://developers.facebook.com/docs/graph-api/changelog/versions",
+  "gemini": "https://ai.google.dev/gemini-api/docs/deprecations",
+  "n8n": "https://docs.n8n.io/integrations/builtin/deprecated-nodes",
+  "slack": "https://docs.slack.dev/changelog/2024-04-a-better-way-to-upload-files-is-here-to-stay",
+  "hubspot": "https://developers.hubspot.com/docs/api-reference/legacy/authentication/oauth-tokens/v1/migration-guide"
+ },
+ "endpoints": [
+  {
+   "provider": "HeyGen",
+   "host": "api\\.heygen\\.com",
+   "path": "^/v[12]/video/generate",
+   "date": "2026-10-31",
+   "replacement": "POST /v3/videos (Studio: type \"studio\")",
+   "source": "https://developers.heygen.com/endpoint-version-comparison",
+   "label": "POST /v1|v2/video/generate"
+  },
+  {
+   "provider": "HeyGen",
+   "host": "api\\.heygen\\.com",
+   "path": "^/v1/video_agent/generate",
+   "date": "2026-10-31",
+   "replacement": "POST /v3/video-agents",
+   "source": "https://developers.heygen.com/endpoint-version-comparison",
+   "label": "POST /v1/video_agent/generate"
+  },
+  {
+   "provider": "HeyGen",
+   "host": "api\\.heygen\\.com",
+   "path": "^/v2/template/[^/]+/generate",
+   "date": "2026-10-31",
+   "replacement": "POST /v3/templates/{id}",
+   "source": "https://developers.heygen.com/endpoint-version-comparison",
+   "label": "POST /v2/template/{id}/generate"
+  },
+  {
+   "provider": "HeyGen",
+   "host": "api\\.heygen\\.com",
+   "path": "^/v2/templates?(/|$|\\?)",
+   "date": "2026-10-31",
+   "replacement": "GET /v3/templates, /v3/templates/{id}",
+   "source": "https://developers.heygen.com/endpoint-version-comparison",
+   "label": "GET /v2/templates, /v2/template/{id}"
+  },
+  {
+   "provider": "HeyGen",
+   "host": "api\\.heygen\\.com",
+   "path": "^/v1/video_status\\.get",
+   "date": "2026-10-31",
+   "replacement": "GET /v3/videos/{video_id}",
+   "source": "https://developers.heygen.com/endpoint-version-comparison",
+   "label": "GET /v1/video_status.get"
+  },
+  {
+   "provider": "HeyGen",
+   "host": "api\\.heygen\\.com",
+   "path": "^/v1/video\\.list",
+   "date": "2026-10-31",
+   "replacement": "GET /v3/videos",
+   "source": "https://developers.heygen.com/endpoint-version-comparison",
+   "label": "GET /v1/video.list"
+  },
+  {
+   "provider": "HeyGen",
+   "host": "api\\.heygen\\.com",
+   "path": "^/v1/video\\.delete",
+   "date": "2026-10-31",
+   "replacement": "DELETE /v3/videos/{video_id}",
+   "source": "https://developers.heygen.com/endpoint-version-comparison",
+   "label": "DELETE /v1/video.delete"
+  },
+  {
+   "provider": "HeyGen",
+   "host": "api\\.heygen\\.com",
+   "path": "^/v2/videos",
+   "date": "2026-10-31",
+   "replacement": "GET|DELETE /v3/videos[/{video_id}]",
+   "source": "https://developers.heygen.com/endpoint-version-comparison",
+   "label": "GET|DELETE /v2/videos"
+  },
+  {
+   "provider": "HeyGen",
+   "host": "api\\.heygen\\.com",
+   "path": "^/v2/video_translate/target_languages",
+   "date": "2026-10-31",
+   "replacement": "GET /v3/video-translations/languages",
+   "source": "https://developers.heygen.com/endpoint-version-comparison",
+   "label": "GET /v2/video_translate/target_languages"
+  },
+  {
+   "provider": "HeyGen",
+   "host": "api\\.heygen\\.com",
+   "path": "^/v2/video_translate/caption",
+   "date": "2026-10-31",
+   "replacement": "srt_caption_url / vtt_caption_url on GET /v3/video-translations/{id}",
+   "source": "https://developers.heygen.com/endpoint-version-comparison",
+   "label": "GET /v2/video_translate/caption"
+  },
+  {
+   "provider": "HeyGen",
+   "host": "api\\.heygen\\.com",
+   "path": "^/v2/video_translate/proofread",
+   "date": "2026-10-31",
+   "replacement": "POST /v3/video-translations/proofreads",
+   "source": "https://developers.heygen.com/endpoint-version-comparison",
+   "label": "POST /v2/video_translate/proofread"
+  },
+  {
+   "provider": "HeyGen",
+   "host": "api\\.heygen\\.com",
+   "path": "^/v2/video_translate",
+   "date": "2026-10-31",
+   "replacement": "POST /v3/video-translations",
+   "source": "https://developers.heygen.com/endpoint-version-comparison",
+   "label": "POST /v2/video_translate"
+  },
+  {
+   "provider": "HeyGen",
+   "host": "api\\.heygen\\.com",
+   "path": "^/v1/audio/text_to_speech",
+   "date": "2026-10-31",
+   "replacement": "POST /v3/models/audio/tts",
+   "source": "https://developers.heygen.com/endpoint-version-comparison",
+   "label": "POST /v1/audio/text_to_speech"
+  },
+  {
+   "provider": "HeyGen",
+   "host": "api\\.heygen\\.com",
+   "path": "^/v2/voices/clone",
+   "date": "2026-10-31",
+   "replacement": "POST /v3/models/audio/voices",
+   "source": "https://developers.heygen.com/endpoint-version-comparison",
+   "label": "POST /v2/voices/clone"
+  },
+  {
+   "provider": "HeyGen",
+   "host": "api\\.heygen\\.com",
+   "path": "^/(v1/voice\\.list|v1/audio/voices|v2/voices)",
+   "date": "2026-10-31",
+   "replacement": "GET /v3/models/audio/voices",
+   "source": "https://developers.heygen.com/endpoint-version-comparison",
+   "label": "GET /v1/voice.list, /v1/audio/voices, /v2/voices"
+  },
+  {
+   "provider": "HeyGen",
+   "host": "api\\.heygen\\.com",
+   "path": "^/(v1/avatar\\.list|v2/avatars|v2/avatar_group\\.list)",
+   "date": "2026-10-31",
+   "replacement": "GET /v3/avatars (looks: /v3/avatars/looks)",
+   "source": "https://developers.heygen.com/endpoint-version-comparison",
+   "label": "GET /v1/avatar.list, /v2/avatars, /v2/avatar_group.list"
+  },
+  {
+   "provider": "HeyGen",
+   "host": "api\\.heygen\\.com",
+   "path": "^/v2/photo_avatar",
+   "date": "2026-10-31",
+   "replacement": "POST /v3/avatars with type \"photo\"",
+   "source": "https://developers.heygen.com/endpoint-version-comparison",
+   "label": "POST /v2/photo_avatar/*"
+  },
+  {
+   "provider": "HeyGen",
+   "host": "api\\.heygen\\.com",
+   "path": "^/v1/webhook/endpoint",
+   "date": "2026-10-31",
+   "replacement": "/v3/webhooks/endpoints",
+   "source": "https://developers.heygen.com/endpoint-version-comparison",
+   "label": "/v1/webhook/endpoint.*"
+  },
+  {
+   "provider": "HeyGen",
+   "host": "api\\.heygen\\.com",
+   "path": "^/v1/asset",
+   "date": "2026-10-31",
+   "replacement": "POST /v3/assets; DELETE /v3/assets/{asset_id}",
+   "source": "https://developers.heygen.com/endpoint-version-comparison",
+   "label": "/v1/asset/*"
+  },
+  {
+   "provider": "HeyGen",
+   "host": "api\\.heygen\\.com",
+   "path": "^/v1/folders",
+   "date": "2026-10-31",
+   "replacement": "POST /v3/folders",
+   "source": "https://developers.heygen.com/endpoint-version-comparison",
+   "label": "POST /v1/folders/create"
+  },
+  {
+   "provider": "HeyGen",
+   "host": "api\\.heygen\\.com",
+   "path": "^/v1/brand_voice",
+   "date": "2026-10-31",
+   "replacement": "GET /v3/brand-glossaries",
+   "source": "https://developers.heygen.com/endpoint-version-comparison",
+   "label": "GET /v1/brand_voice/list"
+  },
+  {
+   "provider": "HeyGen",
+   "host": "api\\.heygen\\.com",
+   "path": "^/(v1/user/me|v2/user/remaining_quota)",
+   "date": "2026-10-31",
+   "replacement": "GET /v3/users/me",
+   "source": "https://developers.heygen.com/endpoint-version-comparison",
+   "label": "GET /v1/user/me, /v2/user/remaining_quota"
+  },
+  {
+   "provider": "HeyGen",
+   "host": "api\\.heygen\\.com",
+   "path": "^/v[12]/",
+   "date": "2026-10-31",
+   "replacement": "Matching /v3 endpoint (see HeyGen version comparison)",
+   "source": "https://developers.heygen.com/endpoint-version-comparison",
+   "label": "HeyGen v1/v2 API"
+  },
+  {
+   "provider": "HeyGen",
+   "host": "upload\\.heygen\\.com",
+   "path": "^/v1/",
+   "date": "2026-10-31",
+   "replacement": "POST /v3/assets",
+   "source": "https://developers.heygen.com/endpoint-version-comparison",
+   "label": "upload.heygen.com /v1 asset upload"
+  },
+  {
+   "provider": "OpenAI",
+   "host": "api\\.openai\\.com",
+   "path": "^/v1/(assistants|threads)",
+   "date": "2026-08-26",
+   "replacement": "Responses API + Conversations API",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "label": "Assistants API (/v1/assistants, /v1/threads)"
+  },
+  {
+   "provider": "OpenAI",
+   "host": "api\\.openai\\.com",
+   "path": "^/v1/videos",
+   "date": "2026-09-24",
+   "replacement": "No one-to-one replacement",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "label": "Videos API (Sora 2)"
+  },
+  {
+   "provider": "OpenAI",
+   "host": "api\\.openai\\.com",
+   "path": "^/v1/prompts",
+   "date": "2026-11-30",
+   "replacement": "Move prompt content into your workflow",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "label": "/v1/prompts (reusable prompt objects)"
+  },
+  {
+   "provider": "OpenAI",
+   "host": "api\\.openai\\.com",
+   "path": "^/v1/evals",
+   "date": "2026-11-30",
+   "replacement": "Read-only after this date; OpenAI points to Promptfoo",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "label": "Evals API"
+  },
+  {
+   "provider": "OpenAI",
+   "host": "api\\.openai\\.com",
+   "path": "^/v1/fine_tuning/jobs",
+   "date": "2026-12-15",
+   "replacement": "Self-serve job creation restricted; see OpenAI timeline",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "label": "Fine-tuning job creation"
+  },
+  {
+   "provider": "OpenAI",
+   "host": "api\\.openai\\.com",
+   "path": "^/v1/audio/translations",
+   "date": "2027-02-26",
+   "replacement": "/v1/realtime/translations",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "label": "/v1/audio/translations"
+  },
+  {
+   "provider": "Slack",
+   "host": "(www\\.)?slack\\.com",
+   "path": "^/api/files\\.upload(\\?|$|/)",
+   "date": "2025-11-12",
+   "replacement": "files.getUploadURLExternal + files.completeUploadExternal",
+   "source": "https://docs.slack.dev/changelog/2024-04-a-better-way-to-upload-files-is-here-to-stay",
+   "label": "files.upload"
+  },
+  {
+   "provider": "HubSpot",
+   "host": "api\\.hubapi\\.com",
+   "path": "^/oauth/v1/",
+   "date": "2027-02-16",
+   "replacement": "POST /oauth/2026-03/token (+ /token/introspect, /token/revoke)",
+   "source": "https://developers.hubspot.com/docs/api-reference/legacy/authentication/oauth-tokens/v1/migration-guide",
+   "label": "OAuth v1 token endpoints"
+  }
+ ],
+ "models": [
+  {
+   "provider": "Anthropic",
+   "ids": [
+    "claude-opus-4-1-20250805",
+    "claude-opus-4-1"
+   ],
+   "date": "2026-08-05",
+   "replacement": "claude-opus-4-8",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+  },
+  {
+   "provider": "Anthropic",
+   "ids": [
+    "claude-opus-4-20250514",
+    "claude-opus-4-0"
+   ],
+   "date": "2026-06-15",
+   "replacement": "claude-opus-4-8",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+  },
+  {
+   "provider": "Anthropic",
+   "ids": [
+    "claude-sonnet-4-20250514",
+    "claude-sonnet-4-0"
+   ],
+   "date": "2026-06-15",
+   "replacement": "claude-sonnet-5-5",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+  },
+  {
+   "provider": "Anthropic",
+   "ids": [
+    "claude-3-haiku-20240307"
+   ],
+   "date": "2026-04-20",
+   "replacement": "claude-haiku-4-5-20251001",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+  },
+  {
+   "provider": "Anthropic",
+   "ids": [
+    "claude-3-7-sonnet-20250219",
+    "claude-3-7-sonnet-latest"
+   ],
+   "date": "2026-02-19",
+   "replacement": "claude-sonnet-5-5",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+  },
+  {
+   "provider": "Anthropic",
+   "ids": [
+    "claude-3-5-haiku-20241022",
+    "claude-3-5-haiku-latest"
+   ],
+   "date": "2026-02-19",
+   "replacement": "claude-haiku-4-5-20251001",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+  },
+  {
+   "provider": "Anthropic",
+   "ids": [
+    "claude-3-opus-20240229",
+    "claude-3-opus-latest"
+   ],
+   "date": "2026-01-05",
+   "replacement": "claude-opus-4-8",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+  },
+  {
+   "provider": "Anthropic",
+   "ids": [
+    "claude-3-5-sonnet-20240620",
+    "claude-3-5-sonnet-20241022",
+    "claude-3-5-sonnet-latest"
+   ],
+   "date": "2025-10-28",
+   "replacement": "claude-sonnet-5-5",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+  },
+  {
+   "provider": "Anthropic",
+   "ids": [
+    "claude-2.0",
+    "claude-2.1",
+    "claude-3-sonnet-20240229"
+   ],
+   "date": "2025-07-21",
+   "replacement": "claude-sonnet-5-5",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+  },
+  {
+   "provider": "Anthropic",
+   "ids": [
+    "claude-sonnet-4-5-20250929",
+    "claude-sonnet-4-5"
+   ],
+   "date": "2026-11-30",
+   "replacement": "claude-sonnet-5-5",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+  },
+  {
+   "provider": "Anthropic",
+   "ids": [
+    "claude-opus-4-5-20251101",
+    "claude-opus-4-5"
+   ],
+   "date": "2027-01-22",
+   "replacement": "claude-opus-5-5",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-3.5-turbo-0125",
+    "gpt-3.5-turbo",
+    "gpt-4-0613",
+    "gpt-4",
+    "gpt-4-1106-preview",
+    "gpt-4-turbo",
+    "gpt-4-turbo-2024-04-09",
+    "gpt-4o-2024-05-13",
+    "o1",
+    "o1-2024-12-17",
+    "o1-pro",
+    "o1-pro-2025-03-19",
+    "o3-mini",
+    "o3-mini-2025-01-31",
+    "o4-mini",
+    "o4-mini-2025-04-16"
+   ],
+   "date": "2026-10-23",
+   "replacement": "gpt-5.6-sol / gpt-5.6-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-4.1-nano",
+    "gpt-4.1-nano-2025-04-14"
+   ],
+   "date": "2026-10-23",
+   "replacement": "gpt-5.6-luna",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-image-1"
+   ],
+   "date": "2026-10-23",
+   "replacement": "gpt-image-2.5-sunburst / gpt-image-2.5-flare",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-3.5-turbo-instruct",
+    "babbage-002",
+    "davinci-002",
+    "gpt-3.5-turbo-1106"
+   ],
+   "date": "2026-09-28",
+   "replacement": "gpt-5.6-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "sora-2",
+    "sora-2-pro",
+    "sora-2-2025-10-06",
+    "sora-2-2025-12-08",
+    "sora-2-pro-2025-10-06"
+   ],
+   "date": "2026-09-24",
+   "replacement": "No one-to-one replacement",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-5.2-chat-latest",
+    "gpt-5.3-chat-latest"
+   ],
+   "date": "2026-08-10",
+   "replacement": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "computer-use-preview",
+    "computer-use-preview-2025-03-11",
+    "gpt-4o-search-preview-2025-03-11",
+    "gpt-4o-mini-search-preview-2025-03-11",
+    "gpt-5.1-codex-mini"
+   ],
+   "date": "2026-07-23",
+   "replacement": "gpt-5.6-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-5-chat-latest",
+    "gpt-5-codex",
+    "gpt-5.1-chat-latest",
+    "gpt-5.1-codex",
+    "gpt-5.1-codex-max",
+    "gpt-5.2-codex",
+    "o3-deep-research",
+    "o3-deep-research-2025-06-26",
+    "o4-mini-deep-research",
+    "o4-mini-deep-research-2025-06-26"
+   ],
+   "date": "2026-07-23",
+   "replacement": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-audio-mini-2025-10-06"
+   ],
+   "date": "2026-07-23",
+   "replacement": "gpt-audio-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-realtime-mini-2025-10-06"
+   ],
+   "date": "2026-07-23",
+   "replacement": "gpt-realtime-2.1-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "dall-e-2",
+    "dall-e-3"
+   ],
+   "date": "2026-05-12",
+   "replacement": "gpt-image-2 / gpt-image-1-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-4o-realtime-preview",
+    "gpt-4o-realtime-preview-2025-06-03",
+    "gpt-4o-realtime-preview-2024-12-17"
+   ],
+   "date": "2026-05-07",
+   "replacement": "gpt-realtime-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-4o-realtime-preview-2024-10-01"
+   ],
+   "date": "2025-10-10",
+   "replacement": "gpt-realtime-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-4o-mini-realtime-preview"
+   ],
+   "date": "2026-05-07",
+   "replacement": "gpt-realtime-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-4o-audio-preview"
+   ],
+   "date": "2026-05-07",
+   "replacement": "gpt-audio-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-4o-mini-audio-preview"
+   ],
+   "date": "2026-05-07",
+   "replacement": "gpt-audio-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-4-0314",
+    "gpt-4-0125-preview",
+    "gpt-4-turbo-preview"
+   ],
+   "date": "2026-03-26",
+   "replacement": "gpt-5 / gpt-4.1",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "chatgpt-4o-latest"
+   ],
+   "date": "2026-02-17",
+   "replacement": "gpt-5.1-chat-latest",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "codex-mini-latest"
+   ],
+   "date": "2026-02-12",
+   "replacement": "gpt-5-codex-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "text-moderation-007",
+    "text-moderation-stable",
+    "text-moderation-latest"
+   ],
+   "date": "2025-10-27",
+   "replacement": "omni-moderation-latest",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "o1-mini"
+   ],
+   "date": "2025-10-27",
+   "replacement": "o4-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-image-1-mini",
+    "gpt-image-1.5",
+    "gpt-image-1.5-2025-12-16",
+    "chatgpt-image-latest"
+   ],
+   "date": "2026-12-01",
+   "replacement": "gpt-image-2.6-sunburst / gpt-image-2.6-flare",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-5",
+    "gpt-5-2025-08-07",
+    "gpt-5-pro",
+    "gpt-5-pro-2025-10-06",
+    "o3",
+    "o3-2025-04-16",
+    "o3-pro",
+    "o3-pro-2025-06-10"
+   ],
+   "date": "2026-12-11",
+   "replacement": "gpt-6.1-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-5-mini",
+    "gpt-5-mini-2025-08-07"
+   ],
+   "date": "2026-12-11",
+   "replacement": "gpt-6.1-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-5-nano",
+    "gpt-5-nano-2025-08-07"
+   ],
+   "date": "2026-12-11",
+   "replacement": "gpt-6-luna",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "tts-1",
+    "tts-1-hd",
+    "gpt-4o-mini-tts",
+    "gpt-4o-mini-tts-2025-03-20",
+    "gpt-4o-mini-tts-2025-12-15"
+   ],
+   "date": "2027-01-06",
+   "replacement": "gpt-realtime-2.1-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-4o-2024-08-06",
+    "gpt-4o-2024-11-20",
+    "gpt-4o-mini-2024-07-18",
+    "gpt-4.1-2025-04-14",
+    "gpt-4.1-mini-2025-04-14"
+   ],
+   "date": "2027-01-14",
+   "replacement": "gpt-6-luna",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-realtime",
+    "gpt-realtime-2025-08-28",
+    "gpt-4o-realtime",
+    "gpt-4o-mini-realtime",
+    "gpt-realtime-mini",
+    "gpt-realtime-mini-2025-12-15"
+   ],
+   "date": "2027-01-20",
+   "replacement": "gpt-realtime-2.1 / gpt-realtime-2.1-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-audio",
+    "gpt-audio-2025-08-28",
+    "gpt-4o-audio",
+    "gpt-audio-mini",
+    "gpt-audio-mini-2025-12-15",
+    "gpt-4o-mini-audio"
+   ],
+   "date": "2027-01-20",
+   "replacement": "gpt-audio-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-4o-mini-transcribe-2025-03-20"
+   ],
+   "date": "2027-01-20",
+   "replacement": "gpt-4o-mini-transcribe-2025-12-15",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-image-2",
+    "gpt-image-2-2026-04-21"
+   ],
+   "date": "2027-02-10",
+   "replacement": "gpt-image-2.6-sunburst / gpt-image-2.6-flare",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "whisper-1",
+    "gpt-4o-transcribe",
+    "gpt-4o-mini-transcribe",
+    "gpt-4o-mini-transcribe-2025-12-15",
+    "gpt-4o-transcribe-diarize"
+   ],
+   "date": "2027-02-26",
+   "replacement": "gpt-live-transcribe / gpt-transcribe",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-5.3-codex",
+    "gpt-5.1",
+    "gpt-5.1-2025-11-13"
+   ],
+   "date": "2027-04-01",
+   "replacement": "gpt-6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-5.4-nano",
+    "gpt-5.4-nano-2026-03-17"
+   ],
+   "date": "2027-04-01",
+   "replacement": "gpt-6-luna",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "gemini-3-pro-preview"
+   ],
+   "date": "2026-03-09",
+   "replacement": "gemini-3.1-pro-preview",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "gemini-3.1-flash-lite-preview"
+   ],
+   "date": "2026-05-25",
+   "replacement": "gemini-3.1-flash-lite",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "gemini-2.5-pro-preview-03-25",
+    "gemini-2.5-pro-preview-05-06",
+    "gemini-2.5-pro-preview-06-05"
+   ],
+   "date": "2025-12-02",
+   "replacement": "gemini-3.8-flash",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "gemini-2.5-flash-preview-05-20"
+   ],
+   "date": "2025-11-18",
+   "replacement": "gemini-3.6-flash",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "gemini-2.5-flash-preview-09-2025"
+   ],
+   "date": "2026-02-17",
+   "replacement": "gemini-3.6-flash",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "gemini-2.5-flash-lite-preview-09-2025"
+   ],
+   "date": "2026-03-31",
+   "replacement": "gemini-3.1-flash-lite",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "gemini-2.0-flash",
+    "gemini-2.0-flash-001"
+   ],
+   "date": "2026-06-01",
+   "replacement": "gemini-3.6-flash",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "gemini-2.0-flash-lite",
+    "gemini-2.0-flash-lite-001"
+   ],
+   "date": "2026-06-01",
+   "replacement": "gemini-3.1-flash-lite",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "gemini-2.0-flash-lite-preview",
+    "gemini-2.0-flash-lite-preview-02-05"
+   ],
+   "date": "2025-12-09",
+   "replacement": "gemini-3.1-flash-lite",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "gemini-2.0-flash-live-001",
+    "gemini-live-2.5-flash-preview"
+   ],
+   "date": "2025-12-09",
+   "replacement": "gemini-3.8-live",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "text-embedding-004"
+   ],
+   "date": "2026-01-14",
+   "replacement": "gemini-embedding-2",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "embedding-001",
+    "embedding-gecko-001",
+    "gemini-embedding-exp",
+    "gemini-embedding-exp-03-07"
+   ],
+   "date": "2025-10-30",
+   "replacement": "gemini-embedding-2",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "gemini-2.5-flash-image-preview"
+   ],
+   "date": "2026-01-15",
+   "replacement": "gemini-nano-banana-2.1",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "gemini-2.0-flash-preview-image-generation"
+   ],
+   "date": "2025-11-14",
+   "replacement": "gemini-nano-banana-2.1",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "gemini-3.1-flash-image-preview"
+   ],
+   "date": "2026-06-25",
+   "replacement": "gemini-nano-banana-2.1",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "imagen-3.0-generate-002"
+   ],
+   "date": "2025-11-10",
+   "replacement": "gemini-nano-banana-2.1",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "imagen-4.0-generate-preview-06-06",
+    "imagen-4.0-ultra-generate-preview-06-06"
+   ],
+   "date": "2026-02-17",
+   "replacement": "gemini-nano-banana-2.1",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "imagen-4.0-generate-001",
+    "imagen-4.0-ultra-generate-001",
+    "imagen-4.0-fast-generate-001"
+   ],
+   "date": "2026-08-17",
+   "replacement": "gemini-nano-banana-2.1",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "gemini-3-pro-image-preview"
+   ],
+   "date": "2026-06-25",
+   "replacement": "gemini-3-pro-image",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "veo-3.0-generate-preview",
+    "veo-3.0-fast-generate-preview"
+   ],
+   "date": "2025-11-12",
+   "replacement": "gemini-omni-1.2-flash",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "veo-3.0-generate-001",
+    "veo-3.0-fast-generate-001",
+    "veo-2.0-generate-001"
+   ],
+   "date": "2026-06-30",
+   "replacement": "gemini-omni-1.2-flash",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "veo-3.1-generate-preview",
+    "veo-3.1-fast-generate-preview",
+    "veo-3.1-lite-generate-preview",
+    "gemini-omni-flash-preview"
+   ],
+   "date": "2026-10-22",
+   "replacement": "gemini-omni-1.2-flash",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "gemini-2.5-pro"
+   ],
+   "date": "2026-12-01",
+   "replacement": "gemini-3.8-flash (auto-routed after the date)",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "gemini-2.5-flash"
+   ],
+   "date": "2026-12-01",
+   "replacement": "gemini-3.5-flash-lite (auto-routed after the date)",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "gemini-omni-1.1-flash"
+   ],
+   "date": "2026-12-03",
+   "replacement": "gemini-omni-1.2-flash",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "gemini-3.1-flash-tts-preview",
+    "gemini-2.5-flash-preview-tts",
+    "gemini-2.5-pro-preview-tts"
+   ],
+   "date": "2026-12-18",
+   "replacement": "gemini-3.8-flash-tts",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "gemini-2.5-flash-image"
+   ],
+   "date": "2027-03-15",
+   "replacement": "gemini-3.1-flash-lite-image",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "gemini-2.5-flash-native-audio-preview-12-2025"
+   ],
+   "date": "2027-03-31",
+   "replacement": "gemini-3.8-live",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "gemini-3.1-flash-lite"
+   ],
+   "date": "2027-05-07",
+   "replacement": "gemini-3.5-flash-lite",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  }
+ ],
+ "meta": {
+  "graph": {
+   "17": "2025-09-12",
+   "18": "2026-01-26",
+   "19": "2026-05-21",
+   "20": "2026-09-24",
+   "21": "2027-01-21",
+   "22": "2027-05-20",
+   "23": "2027-10-08",
+   "24": "2028-02-18",
+   "25": "2028-07-29"
+  },
+  "marketing": {
+   "19": "2025-02-04",
+   "20": "2025-05-06",
+   "21": "2025-09-09",
+   "22": "2026-02-19",
+   "23": "2026-06-09",
+   "24": "2026-10-06"
+  },
+  "source": "https://developers.facebook.com/docs/graph-api/changelog/versions"
+ },
+ "nodes": [
+  {
+   "type": "n8n-nodes-base.cron",
+   "name": "Cron",
+   "replacement": "Schedule Trigger",
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "n8n-nodes-base.interval",
+   "name": "Interval",
+   "replacement": "Schedule Trigger",
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "n8n-nodes-base.function",
+   "name": "Function",
+   "replacement": "Code",
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "n8n-nodes-base.functionItem",
+   "name": "Function Item",
+   "replacement": "Code",
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "n8n-nodes-base.itemLists",
+   "name": "Item Lists",
+   "replacement": "Split Out / Aggregate / Sort / Limit / Remove Duplicates",
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "n8n-nodes-base.htmlExtract",
+   "name": "HTML Extract",
+   "replacement": "HTML",
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "n8n-nodes-base.spreadsheetFile",
+   "name": "Spreadsheet File",
+   "replacement": "Extract from File / Convert to File",
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "n8n-nodes-base.moveBinaryData",
+   "name": "Convert to/from binary data",
+   "replacement": "Extract from File / Convert to File",
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "n8n-nodes-base.readBinaryFile",
+   "name": "Read Binary File",
+   "replacement": "Read/Write Files from Disk",
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "n8n-nodes-base.readBinaryFiles",
+   "name": "Read Binary Files",
+   "replacement": "Read/Write Files from Disk",
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "n8n-nodes-base.writeBinaryFile",
+   "name": "Write Binary File",
+   "replacement": "Read/Write Files from Disk",
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "n8n-nodes-base.readPDF",
+   "name": "Read PDF",
+   "replacement": "Extract from File",
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "n8n-nodes-base.iCal",
+   "name": "iCalendar",
+   "replacement": "Convert to File (iCal)",
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "n8n-nodes-base.orbit",
+   "name": "Orbit",
+   "replacement": null,
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "n8n-nodes-base.line",
+   "name": "Line",
+   "replacement": null,
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "n8n-nodes-base.simulate",
+   "name": "Simulate",
+   "replacement": null,
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "n8n-nodes-base.simulateTrigger",
+   "name": "Simulate Trigger",
+   "replacement": null,
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "n8n-nodes-base.workflowTrigger",
+   "name": "Workflow Trigger",
+   "replacement": "Execute Workflow Trigger / n8n Trigger",
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "@n8n/n8n-nodes-langchain.openAiAssistant",
+   "name": "OpenAI Assistant",
+   "replacement": "OpenAI node (Responses API) or AI Agent",
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "@n8n/n8n-nodes-langchain.lmOpenAi",
+   "name": "OpenAI Model",
+   "replacement": "OpenAI Chat Model",
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "@n8n/n8n-nodes-langchain.code",
+   "name": "LangChain Code",
+   "replacement": null,
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "@n8n/n8n-nodes-langchain.manualChatTrigger",
+   "name": "Manual Chat Trigger",
+   "replacement": "Chat Trigger",
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+   "name": "HTTP Request Tool (v1)",
+   "replacement": "HTTP Request node as tool",
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "@n8n/n8n-nodes-langchain.toolExecutor",
+   "name": "Tool Executor",
+   "replacement": null,
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+   "name": "SerpApi (Google Search)",
+   "replacement": null,
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "@n8n/n8n-nodes-langchain.memoryMotorhead",
+   "name": "Motorhead",
+   "replacement": null,
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "@n8n/n8n-nodes-langchain.memoryZep",
+   "name": "Zep",
+   "replacement": null,
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "@n8n/n8n-nodes-langchain.memoryChatRetriever",
+   "name": "Chat Messages Retriever",
+   "replacement": null,
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "@n8n/n8n-nodes-langchain.documentBinaryInputLoader",
+   "name": "Binary Input Loader",
+   "replacement": "Default Data Loader",
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "@n8n/n8n-nodes-langchain.documentJsonInputLoader",
+   "name": "JSON Input Loader",
+   "replacement": "Default Data Loader",
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "@n8n/n8n-nodes-langchain.documentGithubLoader",
+   "name": "GitHub Document Loader",
+   "replacement": null,
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "@n8n/n8n-nodes-langchain.vectorStorePineconeInsert",
+   "name": "Pinecone: Insert",
+   "replacement": "Pinecone Vector Store",
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "@n8n/n8n-nodes-langchain.vectorStorePineconeLoad",
+   "name": "Pinecone: Load",
+   "replacement": "Pinecone Vector Store",
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabaseInsert",
+   "name": "Supabase: Insert",
+   "replacement": "Supabase Vector Store",
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabaseLoad",
+   "name": "Supabase: Load",
+   "replacement": "Supabase Vector Store",
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemoryInsert",
+   "name": "In Memory Vector Store Insert",
+   "replacement": "Simple Vector Store",
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemoryLoad",
+   "name": "In Memory Vector Store Load",
+   "replacement": "Simple Vector Store",
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "@n8n/n8n-nodes-langchain.vectorStoreZep",
+   "name": "Zep Vector Store",
+   "replacement": null,
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "@n8n/n8n-nodes-langchain.vectorStoreZepInsert",
+   "name": "Zep Vector Store: Insert",
+   "replacement": null,
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  },
+  {
+   "type": "@n8n/n8n-nodes-langchain.vectorStoreZepLoad",
+   "name": "Zep Vector Store: Load",
+   "replacement": null,
+   "source": "https://docs.n8n.io/integrations/builtin/deprecated-nodes"
+  }
+ ]
+}
