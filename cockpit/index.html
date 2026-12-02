@@ -113,6 +113,10 @@ header.top { display: flex; flex-wrap: wrap; align-items: end; justify-content: 
 .acts { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 0.85rem; }
 .acts li { border-top: 1px solid var(--line); padding-top: 6px; }
 .note { font-size: 0.82rem; color: var(--muted); }
+.raw { font-size: 0.72rem; color: var(--muted); opacity: 0.8; }
+.ant { font-size: 0.72rem; color: var(--muted); font-family: var(--f-mono); margin-left: 4px; }
+.wk-legend { display: flex; gap: 14px; font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+.wk-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
 
 /* lançadores */
 .group { display: grid; gap: 8px; align-content: start; }
@@ -276,28 +280,28 @@ details.more summary { cursor: pointer; color: var(--muted); }
   <section class="panel" aria-labelledby="icao-title">
     <div class="panel-head">
       <h2 id="icao-title">ICAO English Lab · o projeto que vende</h2>
-      <span class="src"><a href="https://icaoenglishlab.com" target="_blank" rel="noopener">icaoenglishlab.com ↗</a> · GA4 · Stripe · Meta · Google · 7 dias</span>
+      <span class="src"><a href="https://icaoenglishlab.com" target="_blank" rel="noopener">icaoenglishlab.com ↗</a> · GA4 · Stripe · Meta · Google · <span class="per-label">esta semana (seg–hoje) vs semana passada</span></span>
     </div>
     <div class="kpis" id="icao-kpis"><div class="kpi"><span class="l">Carregando…</span><span class="v">—</span></div></div>
     <div class="two">
       <div class="group">
-        <span class="eyebrow">Funil · 7 dias (a compra vem do Stripe)</span>
+        <span class="eyebrow">Funil · esta semana (seg–hoje) · sem. passada ao lado · a compra vem do Stripe</span>
         <ul class="funnel-list" id="icao-funil"></ul>
       </div>
       <div class="group">
-        <span class="eyebrow">Anúncios · 7 dias</span>
+        <span class="eyebrow">Anúncios · esta semana vs semana passada</span>
         <div id="icao-ads"></div>
       </div>
     </div>
     <div>
       <div class="panel-head" style="margin-bottom:6px">
-        <span class="eyebrow">Sessões · últimos 30 dias</span>
+        <span class="eyebrow">Visitas humanas por dia · esta semana (seg–dom) com a semana passada ao fundo</span>
       </div>
       <div id="chart"><p class="skeleton">O gráfico aparece quando os dados chegam.</p></div>
     </div>
     <div class="two">
       <div class="group">
-        <span class="eyebrow">De onde vêm as visitas · 7 dias</span>
+        <span class="eyebrow">De onde vêm as visitas · esta semana (seg–hoje), total bruto</span>
         <div id="icao-origens"></div>
         <p class="note">Engajamento abaixo de 20% costuma ser robô ou tráfego sem intenção.</p>
       </div>
@@ -311,14 +315,14 @@ details.more summary { cursor: pointer; color: var(--muted); }
   <section class="panel" aria-labelledby="pj-title">
     <div class="panel-head">
       <h2 id="pj-title">Outros projetos</h2>
-      <span class="src">Últimos 7 dias vs 7 anteriores · gargalo e próxima ação</span>
+      <span class="src">Esta semana (seg–hoje) vs semana passada · visitas humanas · gargalo e próxima ação</span>
     </div>
     <div class="proj-grid" id="proj-grid"><p class="skeleton">Os projetos aparecem quando o cockpit conecta.</p></div>
   </section>
 
   <section class="panel" aria-labelledby="ad-title">
     <div class="panel-head">
-      <h2 id="ad-title">Criativos na Meta · 7 dias</h2>
+      <h2 id="ad-title">Criativos na Meta · esta semana</h2>
       <span class="src">Por anúncio · o melhor de cada projeto aparece marcado</span>
     </div>
     <div id="anuncios" style="overflow-x:auto"><p class="skeleton">A tabela aparece quando o cockpit conecta.</p></div>
@@ -434,6 +438,19 @@ details.more summary { cursor: pointer; color: var(--muted); }
     var pts = arr.map(function (v, i) { return (i / (arr.length - 1) * W).toFixed(1) + ',' + (H - 2 - v / max * (H - 4)).toFixed(1); });
     return '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts.join(' ') + '" fill="none" stroke="var(--accent)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>';
   }
+  var DIAS = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
+  function miniWeek(cur, ant) {
+    cur = cur || []; ant = ant || [];
+    var all = cur.concat(ant).filter(function (v) { return v != null; });
+    var max = Math.max.apply(null, all.concat([1])), W = 210, H = 34, bw = W / 7;
+    var s = '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">';
+    for (var i = 0; i < 7; i++) {
+      var a = ant[i] || 0, v = cur[i], ha = a / max * (H - 4), hv = (v || 0) / max * (H - 4);
+      s += '<rect x="' + (i * bw + bw * 0.12) + '" y="' + (H - ha) + '" width="' + (bw * 0.76) + '" height="' + ha + '" fill="var(--accent)" opacity="0.18"/>';
+      if (v != null) s += '<rect x="' + (i * bw + bw * 0.28) + '" y="' + (H - hv) + '" width="' + (bw * 0.44) + '" height="' + hv + '" fill="var(--accent)"/>';
+    }
+    return s + '</svg>';
+  }
   function renderProjetos(all, ciclo) {
     var el = document.getElementById('proj-grid');
     var ORD = { dream: 1, coach: 2, blm: 3, brando: 4 };
@@ -445,28 +462,29 @@ details.more summary { cursor: pointer; color: var(--muted); }
       var chips = [['GA4', s.ga4], ['Pixel Meta', s.metaPixel], ['Google Ads', s.googleAds]].map(function (c) { return '<span class="chip ' + (c[1] ? 'on' : 'off') + '">' + c[0] + '</span>'; }).join('');
       var g = p.ga, nums = '';
       if (g) {
-        var diff = g.sessoes7 - g.sessoesAnt;
-        nums = '<div class="proj-num"><span class="v">' + fmt(g.sessoes7) + '</span><span class="l">sessões · ' + (diff > 0 ? '+' : '') + fmt(diff) + ' vs semana anterior</span></div>' + sparkline(g.serie);
+        nums = '<div class="proj-num"><span class="v">' + fmt(g.humanas != null ? g.humanas : g.sessoes7) + '</span><span class="l">visitas humanas esta semana · semana passada ' + fmt(g.humanasAnt != null ? g.humanasAnt : g.sessoesAnt) + '</span></div>' +
+          (g.robosFiltrados ? '<div class="raw">total bruto ' + fmt(g.brutas) + ' (inclui robôs)</div>' : '') +
+          (g.semanaDias ? miniWeek(g.semanaDias, g.semanaAntDias) : sparkline(g.serie));
       }
       var top = (p.funil[0] && p.funil[0].valor) || 0;
       var fun = '<ul class="funnel-list">' + p.funil.map(function (f) {
         if (f.valor === null) return '<li><span>' + esc(f.etapa) + '</span><span class="none">sem sensor</span></li>';
         var pct = top ? Math.max(2, f.valor / top * 100) : 0;
-        return '<li><span>' + esc(f.etapa) + '</span><span class="num">' + fmt(f.valor) + '</span><span class="track"><span class="fill" style="width:' + pct + '%"></span></span></li>';
+        return '<li><span>' + esc(f.etapa) + (f.valorAnt != null ? '<span class="ant">sem. passada ' + fmt(f.valorAnt) + '</span>' : '') + '</span><span class="num">' + fmt(f.valor) + '</span><span class="track"><span class="fill" style="width:' + pct + '%"></span></span></li>';
       }).join('') + '</ul>';
       var a = p.ads || {}, m = a.meta || {}, go = a.google || {}, ads;
       var pc = function (x) { return x == null ? '—' : (x * 100).toFixed(1).replace('.', ',') + '%'; };
       var money = function (x) { return x == null ? '—' : brl(x); };
-      if ((m.gasto7 || 0) + (go.gasto7 || 0) > 0) {
-        var row = function (n, g, c, r, cpr) { return '<tr><td>' + n + '</td><td>' + brl(g) + '</td><td>' + fmt(c) + '</td><td>' + (r == null ? '—' : fmt(r)) + '</td><td>' + money(cpr) + '</td></tr>'; };
+      if ((m.gasto7 || 0) + (go.gasto7 || 0) + (m.gastoAnt || 0) + (go.gastoAnt || 0) > 0) {
+        var row = function (n, g, c, r, cpr, ga) { return '<tr><td>' + n + '</td><td>' + brl(g) + '</td><td>' + fmt(c) + '</td><td>' + (r == null ? '—' : fmt(r)) + '</td><td>' + money(cpr) + '</td><td>' + brl(ga) + '</td></tr>'; };
         var camps = (m.campanhas || []).slice(0, 3).map(function (c) {
           return '<li><b>' + esc(c.nome) + '</b><br>' + brl(c.gasto) + ' · ' + fmt(c.cliques) + ' cliques · CTR ' + pc(c.ctr) + ' · ' + fmt(c.lpv || 0) + ' visitas à página · ' + fmt(c.resultados) + ' ' + esc(m.resultado || 'leads') + '</li>';
         }).join('');
-        ads = '<div class="ads"><span class="eyebrow">Anúncios · 7 dias</span><table class="ads-t"><tr><th>Canal</th><th>Gasto</th><th>Cliques</th><th>' + esc(m.resultado || 'leads') + '</th><th>Custo/res.</th></tr>' +
-          (m.gasto7 ? row('Meta', m.gasto7, m.cliques7, m.resultados7, m.cpr) : '') + (go.gasto7 ? row('Google', go.gasto7, go.cliques7, null, null) : '') + '</table>' +
+        ads = '<div class="ads"><span class="eyebrow">Anúncios · esta semana</span><table class="ads-t"><tr><th>Canal</th><th>Gasto</th><th>Cliques</th><th>' + esc(m.resultado || 'leads') + '</th><th>Custo/res.</th><th>Sem. passada</th></tr>' +
+          ((m.gasto7 || m.gastoAnt) ? row('Meta', m.gasto7 || 0, m.cliques7 || 0, m.resultados7, m.cpr, m.gastoAnt || 0) : '') + ((go.gasto7 || go.gastoAnt) ? row('Google', go.gasto7 || 0, go.cliques7 || 0, null, null, go.gastoAnt || 0) : '') + '</table>' +
           (camps ? '<ul class="camp">' + camps + '</ul>' : '') + '</div>';
       } else {
-        ads = '<div class="ads"><span class="note">Sem anúncios nos últimos 7 dias.</span></div>';
+        ads = '<div class="ads"><span class="note">Sem anúncios nesta semana nem na passada.</span></div>';
       }
       return '<article class="proj"><div class="proj-top"><div><strong>' + esc(p.nome) + '</strong><br><a href="https://' + esc(p.site) + '" target="_blank" rel="noopener">' + esc(p.site) + ' ↗</a></div><span class="sig ' + esc(p.sinal) + '">' + (LABEL[p.sinal] || p.sinal) + '</span></div>' +
         nums + fun + ads + '<div class="act"><strong>Próxima ação:</strong> ' + esc(p.acao) + '</div>' +
@@ -512,19 +530,21 @@ details.more summary { cursor: pointer; color: var(--muted); }
     }
     s = s || { icao: {}, dream: {} };
     var i = s.icao || {}, dr = s.dream || {};
+    var adsAnt = (projetos || []).reduce(function (a, p) { return a + ((p.ads && p.ads.gastoAnt) || 0); }, 0) + ((outros && outros.gastoAnt) || 0);
+    var canc = (i.cancelandoLista || []).map(function (x) { return esc(x.nome) + ' ' + esc(x.ate); }).join(' · ');
     el.innerHTML =
       kpi('Disponível no Stripe', brl(s.disponivel), 'a receber ' + brl(s.aReceber), 'sm') +
-      kpi('Receita · 30 dias', brl(s.receita30), 'ICAO ' + brl(i.receita30) + ' · Lucid ' + brl(dr.receita30), 'sm') +
-      kpi('Assinantes ICAO', fmt(i.ativas), (i.cancelando ? fmt(i.cancelando) + ' cancelando · ' : '') + 'MRR ' + brl(i.mrr)) +
-      kpi('Novos assinantes · 7 dias', fmt(i.novas7), fmt(i.novas30) + ' em 30 dias') +
-      kpi('Anúncios · 7 dias', brl(ads), 'todos os projetos, Meta + Google', 'sm') +
-      kpi('Custo por assinante ICAO', i.custoPorAssinante == null ? '—' : brl(i.custoPorAssinante), 'anúncios ICAO ' + brl(i.gastoAds7) + ' em 7 dias', 'sm');
+      kpi('Receita · esta semana', brl(s.receita7), 'semana passada ' + brl(s.receitaAnt) + ' · este mês ' + brl(s.receitaMes != null ? s.receitaMes : s.receita30), 'sm') +
+      kpi('Ativas · pagantes reais', fmt(i.ativas), 'MRR ' + brl(i.mrr) + ' (só quem renova) · contas internas fora') +
+      kpi('Cancelando', fmt(i.cancelando), (canc ? canc + ' · ' : '') + 'MRR até o fim do período ' + brl(i.mrrAteFim != null ? i.mrrAteFim : i.mrr) + ' · canceladas este mês ' + fmt(i.canceladasMes || 0)) +
+      kpi('Novas assinaturas · esta semana', fmt(i.novas7), 'semana passada ' + fmt(i.novasAnt || 0) + ' · este mês ' + fmt(i.novasMes != null ? i.novasMes : i.novas30)) +
+      kpi('Anúncios · esta semana', brl(ads), 'semana passada ' + brl(adsAnt) + ' · custo por assinante ICAO (2 semanas) ' + (i.custoPorAssinante == null ? '—' : brl(i.custoPorAssinante)), 'sm');
   }
 
   /* ---------- criativos ---------- */
   function renderAnuncios(list) {
     var el = document.getElementById('anuncios');
-    if (!list || !list.length) { el.innerHTML = '<p class="note">Nenhum anúncio da Meta gastou nos últimos 7 dias.</p>'; return; }
+    if (!list || !list.length) { el.innerHTML = '<p class="note">Nenhum anúncio da Meta gastou nesta semana.</p>'; return; }
     var NOME = { icao: 'ICAO', dream: 'Lucid', coach: 'Coach', blm: 'Venture', brando: 'Guitarras', outros: 'Outros' };
     var TIPO = { lead: 'leads', cadastro: 'cadastros', compra: 'compras' };
     var best = {};
@@ -542,31 +562,30 @@ details.more summary { cursor: pointer; color: var(--muted); }
   }
 
   /* ---------- ICAO ---------- */
-  function renderIcao(p, s, origens, geradoEm) {
+  function renderIcao(p, s, origens, geradoEm, periodo) {
     if (!p) return;
     var g = p.ga || {}, si = (s && s.icao) || {}, m = p.ads.meta || {}, go = p.ads.google || {};
     var f = {}; p.funil.forEach(function (x) { f[x.evento] = x.valor || 0; });
-    var diff = (g.sessoes7 || 0) - (g.sessoesAnt || 0);
-    var robos = (origens || []).filter(function (x) { return x.engajamento < 0.2 && x.sessoes >= 20; }).reduce(function (a, x) { return a + x.sessoes; }, 0);
+    var fa = {}; p.funil.forEach(function (x) { fa[x.evento] = x.valorAnt || 0; });
+    var hum = g.humanas != null ? g.humanas : g.sessoes7;
     document.getElementById('icao-kpis').innerHTML =
-      kpi('Visitas · 7 dias', fmt(g.sessoes7), robos ? '~' + fmt(robos) + ' parecem robôs · ' + fmt((g.sessoes7 || 0) - robos) + ' reais' : (diff > 0 ? '+' : '') + fmt(diff) + ' vs semana anterior') +
-      kpi('Iniciaram o diagnóstico', fmt(f.diag_start), g.sessoes7 ? ((f.diag_start || 0) / g.sessoes7 * 100).toFixed(1).replace('.', ',') + '% das visitas' : '') +
-      kpi('Leads (e-mail)', fmt(f.generate_lead), fmt(f.begin_checkout) + ' foram ao checkout') +
-      kpi('Assinaram · 7 dias', fmt(si.novas7), 'Stripe · ' + brl(si.receita7) + ' recebidos');
-    var steps = [['Visitas', g.sessoes7], ['Iniciou diagnóstico', f.diag_start], ['Enviou diagnóstico', f.diag_submit], ['Lead (e-mail)', f.generate_lead], ['Checkout', f.begin_checkout], ['Assinou (Stripe)', si.novas7]];
+      kpi('Visitas humanas · esta semana', fmt(hum), 'semana passada ' + fmt(g.humanasAnt != null ? g.humanasAnt : g.sessoesAnt) + (g.robosFiltrados ? '<br><span class="raw">total bruto ' + fmt(g.brutas) + ' (inclui robôs) · sem. passada ' + fmt(g.brutasAnt) + '</span>' : '')) +
+      kpi('Iniciaram o diagnóstico', fmt(f.diag_start), (hum ? ((f.diag_start || 0) / hum * 100).toFixed(1).replace('.', ',') + '% das visitas humanas · ' : '') + 'sem. passada ' + fmt(fa.diag_start)) +
+      kpi('Leads (e-mail)', fmt(f.generate_lead), fmt(f.begin_checkout) + ' foram ao checkout · sem. passada ' + fmt(fa.generate_lead) + ' leads') +
+      kpi('Assinaram · esta semana', fmt(si.novas7), 'semana passada ' + fmt(si.novasAnt || 0) + ' · Stripe ' + brl(si.receita7) + ' recebidos');
+    var steps = [['Visitas humanas', hum, g.humanasAnt], ['Iniciou diagnóstico', f.diag_start, fa.diag_start], ['Enviou diagnóstico', f.diag_submit, fa.diag_submit], ['Lead (e-mail)', f.generate_lead, fa.generate_lead], ['Checkout', f.begin_checkout, fa.begin_checkout], ['Assinou (Stripe)', si.novas7, si.novasAnt]];
     var top = steps[0][1] || 1;
     document.getElementById('icao-funil').innerHTML = steps.map(function (x, k) {
       var prev = k ? steps[k - 1][1] : null;
       var r = prev ? (x[1] || 0) / prev * 100 : 0;
       var rate = prev ? ' <span class="note">(' + (r < 10 ? r.toFixed(1).replace('.', ',') : Math.round(r)) + '%)</span>' : '';
-      return '<li><span>' + esc(x[0]) + rate + '</span><span class="num">' + fmt(x[1]) + '</span><span class="track"><span class="fill" style="width:' + Math.max(2, (x[1] || 0) / top * 100) + '%"></span></span></li>';
+      return '<li><span>' + esc(x[0]) + rate + (x[2] != null ? '<span class="ant">sem. passada ' + fmt(x[2]) + '</span>' : '') + '</span><span class="num">' + fmt(x[1]) + '</span><span class="track"><span class="fill" style="width:' + Math.max(2, (x[1] || 0) / top * 100) + '%"></span></span></li>';
     }).join('') + (f.purchase ? '' : '<li><span class="note" style="grid-column:1/-1">O GA4 ainda registra 0 compras: a venda só aparece aqui pelo Stripe.</span></li>');
-    var cps = function (gasto) { return si.novas7 ? brl(gasto / si.novas7) : '—'; };
-    var row = function (n, gasto, cl, res) { return '<tr><td>' + n + '</td><td>' + brl(gasto) + '</td><td>' + fmt(cl) + '</td><td>' + (gasto && cl ? brl(gasto / cl) : '—') + '</td><td>' + res + '</td></tr>'; };
-    document.getElementById('icao-ads').innerHTML = '<table class="tbl"><tr><th>Canal</th><th>Gasto</th><th>Cliques</th><th>Custo/clique</th><th>Resultado</th></tr>' +
-      row('Google', go.gasto7 || 0, go.cliques7 || 0, '—') +
-      row('Meta', m.gasto7 || 0, m.cliques7 || 0, fmt(m.resultados7) + ' leads') + '</table>' +
-      '<p class="note">Custo por assinante (todos os anúncios): ' + cps((go.gasto7 || 0) + (m.gasto7 || 0)) + '. Sem o evento de compra no GA4, não dá para separar qual canal trouxe cada assinante.</p>';
+    var row = function (n, gasto, cl, res, gAnt, clAnt) { return '<tr><td>' + n + '</td><td>' + brl(gasto) + '</td><td>' + fmt(cl) + '</td><td>' + (gasto && cl ? brl(gasto / cl) : '—') + '</td><td>' + res + '</td><td>' + brl(gAnt) + ' · ' + fmt(clAnt) + ' cl.</td></tr>'; };
+    document.getElementById('icao-ads').innerHTML = '<table class="tbl"><tr><th>Canal</th><th>Gasto</th><th>Cliques</th><th>Custo/clique</th><th>Resultado</th><th>Sem. passada</th></tr>' +
+      row('Google', go.gasto7 || 0, go.cliques7 || 0, '—', go.gastoAnt || 0, go.cliquesAnt || 0) +
+      row('Meta', m.gasto7 || 0, m.cliques7 || 0, fmt(m.resultados7) + ' leads', m.gastoAnt || 0, m.cliquesAnt || 0) + '</table>' +
+      '<p class="note">Custo por assinante (esta semana + a passada, todos os anúncios): ' + (si.custoPorAssinante == null ? '—' : brl(si.custoPorAssinante)) + '. Sem o evento de compra no GA4, não dá para separar qual canal trouxe cada assinante.</p>';
     var o = origens || [];
     document.getElementById('icao-origens').innerHTML = o.length ? '<table class="tbl"><tr><th>Origem / mídia</th><th>Sessões</th><th>Engaj.</th><th>Duração</th></tr>' + o.map(function (x) {
       var bad = x.engajamento < 0.2 && x.sessoes >= 20;
@@ -577,11 +596,9 @@ details.more summary { cursor: pointer; color: var(--muted); }
       var cls = /cancel/.test(x.status) ? 'cancel' : x.status === 'encerrada' ? 'fim' : '';
       return '<li><span>' + esc(x.nome) + ' <span class="note">desde ' + esc(x.desde) + '</span></span><span class="st ' + cls + '">' + esc(x.status) + '</span></li>';
     }).join('') : '<li class="note">Nenhuma assinatura ainda.</li>';
-    // gráfico: série de 30 dias de sessões (GA omite dias zerados; a série já vem completa)
-    var base = new Date(geradoEm); base.setHours(12, 0, 0, 0);
-    var serie = g.serie || [];
-    var days = serie.map(function (v, k) { var dt = new Date(base); dt.setDate(dt.getDate() - (serie.length - k)); return { dt: dt, sessions: v, views: 0 }; });
-    if (days.length) drawChart(days); else document.getElementById('chart').innerHTML = '<p class="note">Sem série no período.</p>';
+    // gráfico: esta semana seg–dom (dias futuros vazios) com a semana passada ao fundo
+    if (g.semanaDias) drawWeek(g.semanaDias, g.semanaAntDias || [], periodo);
+    else document.getElementById('chart').innerHTML = '<p class="note">Sem série no período.</p>';
   }
 
   /* ---------- prospects ---------- */
@@ -698,7 +715,11 @@ details.more summary { cursor: pointer; color: var(--muted); }
     renderProspects(d.prospects);
     renderTodo(d.prioridades);
     renderMoney(d.stripe, d.projetos, d.adsOutros);
-    renderIcao((d.projetos || []).filter(function (p) { return p.id === 'icao'; })[0], d.stripe, d.icaoOrigens, d.geradoEm);
+    renderIcao((d.projetos || []).filter(function (p) { return p.id === 'icao'; })[0], d.stripe, d.icaoOrigens, d.geradoEm, d.periodo);
+    if (d.periodo && d.periodo.semana) {
+      var pl = 'esta semana (seg ' + d.periodo.semana.inicio + ' a hoje ' + d.periodo.semana.hoje + ') vs semana passada (' + d.periodo.semanaAnt.inicio + '–' + d.periodo.semanaAnt.fim + ')';
+      document.querySelectorAll('.per-label').forEach(function (e) { e.textContent = pl; });
+    }
     renderProjetos(d.projetos, d.ciclo);
     renderAnuncios(d.anuncios);
     var when = new Date(d.geradoEm);
@@ -727,6 +748,27 @@ details.more summary { cursor: pointer; color: var(--muted); }
     var steps = [1, 2, 2.5, 5, 10];
     for (var i = 0; i < steps.length; i++) if (steps[i] * p >= v) return steps[i] * p;
     return 10 * p;
+  }
+
+  function drawWeek(cur, ant, periodo) {
+    var W = 640, H = 200, L = 30, R = 10, T = 10, B = 24, iw = W - L - R, ih = H - T - B;
+    var vals = cur.concat(ant).filter(function (v) { return v != null; });
+    var max = niceMax(Math.max(1, Math.max.apply(null, vals.concat([1]))));
+    var bw = iw / 7, y = function (v) { return T + ih - v / max * ih; };
+    var ini = periodo && periodo.semana ? periodo.semana.inicio : null;
+    var svg = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Visitas humanas por dia, esta semana de segunda a domingo, com a semana passada ao fundo">';
+    [0, 0.5, 1].forEach(function (f) { var v = max * f, yy = y(v);
+      svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" stroke="var(--line)" stroke-width="1"/><text x="' + (L - 6) + '" y="' + (yy + 3) + '" text-anchor="end">' + fmt(v) + '</text>'; });
+    for (var i = 0; i < 7; i++) {
+      var a = ant[i] || 0, v = cur[i], ha = a / max * ih, x0 = L + i * bw;
+      svg += '<rect x="' + (x0 + bw * 0.12) + '" y="' + (T + ih - ha) + '" width="' + (bw * 0.76) + '" height="' + ha + '" rx="2" fill="var(--accent)" opacity="0.18"><title>' + DIAS[i] + ' da semana passada: ' + a + ' visitas humanas</title></rect>';
+      if (v != null) { var hv = v / max * ih;
+        svg += '<rect x="' + (x0 + bw * 0.3) + '" y="' + (T + ih - hv) + '" width="' + (bw * 0.4) + '" height="' + hv + '" rx="2" fill="var(--accent)"><title>' + DIAS[i] + ': ' + v + ' visitas humanas</title></rect>';
+        svg += '<text x="' + (x0 + bw / 2) + '" y="' + (T + ih - hv - 4) + '" text-anchor="middle">' + fmt(v) + '</text>'; }
+      svg += '<text x="' + (x0 + bw / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + DIAS[i] + '</text>';
+    }
+    svg += '</svg><div class="wk-legend"><span><i style="background:var(--accent)"></i>esta semana' + (ini ? ' (desde ' + esc(ini) + ')' : '') + '</span><span><i style="background:var(--accent);opacity:.18"></i>semana passada</span></div>';
+    document.getElementById('chart').innerHTML = svg;
   }
 
   function drawChart(days) {
