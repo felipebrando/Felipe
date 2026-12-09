@@ -320,6 +320,25 @@ details.more summary { cursor: pointer; color: var(--muted); }
     <div class="proj-grid" id="proj-grid"><p class="skeleton">Os projetos aparecem quando o cockpit conecta.</p></div>
   </section>
 
+  <section class="panel" aria-labelledby="mcp-title">
+    <div class="panel-head">
+      <h2 id="mcp-title">Brando Dev Tools · MCP</h2>
+      <span class="src">Clientes externos (sem os nossos testes) · chamadas reais das 5 ferramentas · robôs de teste fora</span>
+    </div>
+    <div class="kpis six" id="mcp-kpis"><div class="kpi"><span class="l">Carregando…</span><span class="v">—</span></div></div>
+    <div class="two">
+      <div class="group">
+        <span class="eyebrow">Chamadas reais por dia · 14 dias (barra clara = deu certo)</span>
+        <div id="mcp-dias"></div>
+      </div>
+      <div class="group">
+        <span class="eyebrow">Por ferramenta · 7 dias (certas / total)</span>
+        <ul class="bars" id="mcp-ferr"></ul>
+        <p class="note" id="mcp-cli"></p>
+      </div>
+    </div>
+  </section>
+
   <section class="panel" aria-labelledby="ad-title">
     <div class="panel-head">
       <h2 id="ad-title">Criativos na Meta · esta semana</h2>
@@ -722,6 +741,7 @@ details.more summary { cursor: pointer; color: var(--muted); }
     }
     renderProjetos(d.projetos, d.ciclo);
     renderAnuncios(d.anuncios);
+    loadMcp();
     var when = new Date(d.geradoEm);
     document.getElementById('updated').textContent = 'Atualizado ' + when.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 
@@ -730,6 +750,41 @@ details.more summary { cursor: pointer; color: var(--muted); }
       return '<a class="pill ' + (s.ok ? 'ok' : 'bad') + '" href="' + esc(s.url) + '" target="_blank" rel="noopener" title="' + esc(s.url) + '"><span class="dot"></span>' + esc(s.nome) + ' · <span class="num">' + esc(label) + '</span></a>';
     }).join('');
 
+  }
+
+  /* ---------- MCP (Brando Dev Tools): função pública só com números agregados ---------- */
+  function loadMcp() {
+    fetch('https://vpgvumatzylfojzrgqxn.supabase.co/rest/v1/rpc/mcp_painel', {
+      method: 'POST', headers: { apikey: 'sb_publishable_7bFXIgCw_PoJs4cldJwNUQ_4-fUNhp9', 'content-type': 'application/json' }, body: '{}'
+    }).then(function (r) { return r.json(); }).then(renderMcp).catch(function () {
+      document.getElementById('mcp-kpis').innerHTML = kpi('MCP', 'sem dados', 'não consegui ler o Supabase do Dev Tools');
+    });
+  }
+  function renderMcp(m) {
+    var dias = m.dias || [], hoje = dias[dias.length - 1] || {}, sem = dias.slice(-7), ant = dias.slice(-14, -7);
+    var soma = function (l, k) { return l.reduce(function (a, x) { return a + (x[k] || 0); }, 0); };
+    var ch = soma(sem, 'chamadas'), ok = soma(sem, 'chamadas_ok'), li = soma(sem, 'listas'), co = soma(sem, 'conexoes');
+    var conv = li ? (ch / li * 100) : 0, c = m.contas || {};
+    document.getElementById('mcp-kpis').innerHTML =
+      kpi('Conexões · 7 dias', fmt(co), 'hoje ' + fmt(hoje.conexoes || 0) + ' · semana anterior ' + fmt(soma(ant, 'conexoes')), 'sm') +
+      kpi('Leram a lista · 7 dias', fmt(li), 'tools/list: o agente viu as ferramentas', 'sm') +
+      kpi('Chamadas reais · 7 dias', fmt(ch), 'hoje ' + fmt(hoje.chamadas || 0) + ' · semana anterior ' + fmt(soma(ant, 'chamadas'))) +
+      kpi('Deram certo', ch ? Math.round(ok / ch * 100) + '%' : '—', fmt(ok) + ' de ' + fmt(ch) + ' · erro = entrada ruim ou falha', ch && ok / ch < 0.5 ? 'bad' : '') +
+      kpi('Lista → chamada', conv.toFixed(1) + '%', 'meta ≥ 3% (16/12)', conv < 3 ? 'bad' : '') +
+      kpi('Contas · pagantes', fmt(c.total || 0) + ' · ' + fmt(c.pagantes || 0), 'Builder US$ 12 · Pro US$ 39');
+    var max = Math.max.apply(null, dias.map(function (x) { return x.chamadas; }).concat([1]));
+    document.getElementById('mcp-dias').innerHTML = '<div style="display:flex;align-items:flex-end;gap:4px;height:120px;margin-top:8px">' + dias.map(function (x) {
+      var h = x.chamadas / max * 100, hok = x.chamadas_ok / max * 100;
+      return '<div title="' + esc(x.dia) + ': ' + x.chamadas + ' chamadas, ' + x.chamadas_ok + ' certas, ' + x.conexoes + ' conexões" style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%">' +
+        '<div style="height:' + Math.max(h - hok, 0) + '%;background:var(--bad,#c0392b);opacity:.55"></div><div style="height:' + hok + '%;background:var(--ok,#2e9e5b)"></div>' +
+        '<span class="note" style="font-size:10px;text-align:center">' + esc(x.dia.slice(8)) + '</span></div>';
+    }).join('') + '</div>';
+    var fe = m.ferramentas7d || [], fmax = Math.max.apply(null, fe.map(function (x) { return x.chamadas; }).concat([1]));
+    document.getElementById('mcp-ferr').innerHTML = fe.length ? fe.map(function (x) {
+      return '<li><span class="name">' + esc(x.tool) + '</span><span class="num">' + x.ok + ' / ' + x.chamadas + '</span>' +
+        '<span class="track"><span class="fill" style="display:block;width:' + Math.max(3, x.chamadas / fmax * 100) + '%"></span></span></li>';
+    }).join('') : '<li class="note">Nenhuma chamada real em 7 dias.</li>';
+    document.getElementById('mcp-cli').textContent = 'Quem chamou (7 dias): ' + (m.clientes7d || []).map(function (x) { return x.cliente + ' ' + x.chamadas; }).join(' · ');
   }
 
   function bars(id, list, unit) {
