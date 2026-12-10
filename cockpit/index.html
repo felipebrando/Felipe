@@ -339,6 +339,25 @@ details.more summary { cursor: pointer; color: var(--muted); }
     </div>
   </section>
 
+  <section class="panel" aria-labelledby="fal-title">
+    <div class="panel-head">
+      <h2 id="fal-title">App Falado · WhatsApp</h2>
+      <span class="src">Esta semana (seg–hoje) · assinantes do Stripe sem os testes do Felipe · landing mcp.brandoventurestudio.com/falado</span>
+    </div>
+    <div class="kpis six" id="fal-kpis"><div class="kpi"><span class="l">Carregando…</span><span class="v">—</span></div></div>
+    <div class="two">
+      <div class="group">
+        <span class="eyebrow">Landing por dia · 14 dias (barra verde = checkouts abertos)</span>
+        <div id="fal-dias"></div>
+      </div>
+      <div class="group">
+        <span class="eyebrow">Funil da landing · esta semana</span>
+        <ul class="bars" id="fal-funil"></ul>
+        <p class="note" id="fal-nota"></p>
+      </div>
+    </div>
+  </section>
+
   <section class="panel" aria-labelledby="ad-title">
     <div class="panel-head">
       <h2 id="ad-title">Criativos na Meta · esta semana</h2>
@@ -728,6 +747,7 @@ details.more summary { cursor: pointer; color: var(--muted); }
   }
   document.getElementById('refresh').addEventListener('click', load);
   setTimeout(loadMcp, 0);
+  setTimeout(loadFalado, 0);
 
   /* ---------- render ---------- */
   function render(d) {
@@ -743,6 +763,7 @@ details.more summary { cursor: pointer; color: var(--muted); }
     renderProjetos(d.projetos, d.ciclo);
     renderAnuncios(d.anuncios);
     loadMcp();
+    loadFalado();
     var when = new Date(d.geradoEm);
     document.getElementById('updated').textContent = 'Atualizado ' + when.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 
@@ -751,6 +772,37 @@ details.more summary { cursor: pointer; color: var(--muted); }
       return '<a class="pill ' + (s.ok ? 'ok' : 'bad') + '" href="' + esc(s.url) + '" target="_blank" rel="noopener" title="' + esc(s.url) + '"><span class="dot"></span>' + esc(s.nome) + ' · <span class="num">' + esc(label) + '</span></a>';
     }).join('');
 
+  }
+
+  /* ---------- App Falado: endpoint público só com números agregados (n8n gEcFjJQcwy482JAv) ---------- */
+  function loadFalado() {
+    fetch('https://brandoguitarras.app.n8n.cloud/webhook/cockpit-falado').then(function (r) { return r.json(); }).then(renderFalado).catch(function () {
+      document.getElementById('fal-kpis').innerHTML = kpi('App Falado', 'sem dados', 'não consegui ler o n8n');
+    });
+  }
+  function renderFalado(f) {
+    var a = f.assinantes || {}, ap = f.apps || {}, fu = f.funilSemana || {};
+    var conv = fu.falado_view ? (fu.falado_checkout / fu.falado_view * 100) : 0;
+    document.getElementById('fal-kpis').innerHTML =
+      kpi('Assinantes ativos', fmt(a.ativos || 0), 'meta 10 até 10/01 · corte &lt; 3' + (a.cancelando ? ' · ' + a.cancelando + ' cancelando' : ''), (a.ativos || 0) < 3 ? 'bad' : '') +
+      kpi('MRR', 'R$ ' + (a.mrr || 0).toFixed(2).replace('.', ','), 'R$ 19,90 por assinante', 'sm') +
+      kpi('Assinaturas novas', fmt(a.novosSemana || 0), 'esta semana · canceladas ' + fmt(a.cancelados || 0) + (a.internos ? ' · ' + a.internos + ' teste nosso fora' : ''), 'sm') +
+      kpi('Apps de clientes', fmt(ap.clientesSemana || 0), 'esta semana · total ' + fmt(ap.clientes || 0)) +
+      kpi('Apps nossos', fmt(ap.internos || 0), 'testes do Felipe · ' + fmt(ap.exemplos || 0) + ' exemplos da landing', 'sm') +
+      kpi('Visita → checkout', fu.falado_view ? conv.toFixed(0) + '%' : '—', fmt(fu.falado_checkout || 0) + ' de ' + fmt(fu.falado_view || 0) + ' visitas', 'sm');
+    var dias = f.dias || [], max = Math.max.apply(null, dias.map(function (x) { return x.view; }).concat([1]));
+    document.getElementById('fal-dias').innerHTML = '<div style="display:flex;align-items:flex-end;gap:4px;height:120px;margin-top:8px">' + dias.map(function (x) {
+      var h = x.view / max * 100, hc = Math.min(x.checkout, x.view) / max * 100;
+      return '<div title="' + esc(x.dia) + ': ' + x.view + ' visitas, ' + x.checkout + ' checkouts, ' + x.clientes + ' apps de clientes" style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%">' +
+        '<div style="height:' + Math.max(h - hc, 0) + '%;background:var(--accent);opacity:.35"></div><div style="height:' + hc + '%;background:var(--ok,#2e9e5b)"></div>' +
+        '<span class="note" style="font-size:10px;text-align:center">' + esc(x.dia.slice(8)) + '</span></div>';
+    }).join('') + '</div>';
+    var etapas = [['Visitas', fu.falado_view], ['Viram um exemplo', fu.falado_exemplo], ['Abriram o checkout', fu.falado_checkout], ['Assinaram', fu.falado_assinou]];
+    var em = Math.max.apply(null, etapas.map(function (e) { return e[1] || 0; }).concat([1]));
+    document.getElementById('fal-funil').innerHTML = etapas.map(function (e) {
+      return '<li><span class="name">' + e[0] + '</span><span class="num">' + fmt(e[1] || 0) + '</span><span class="track"><span class="fill" style="display:block;width:' + Math.max(3, (e[1] || 0) / em * 100) + '%"></span></span></li>';
+    }).join('');
+    document.getElementById('fal-nota').textContent = 'Funil pelo GA4, com os nossos testes dentro. Assinantes e MRR vêm do Stripe, sem os testes.' + (f.ga4Ok ? '' : ' O GA4 não respondeu.');
   }
 
   /* ---------- MCP (Brando Dev Tools): função pública só com números agregados ---------- */
