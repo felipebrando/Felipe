@@ -1,6 +1,6 @@
 {
  "name": "Drift Radar catalog",
- "updated": "2026-11-28",
+ "updated": "2026-12-11",
  "sources": {
   "heygen": "https://developers.heygen.com/endpoint-version-comparison",
   "anthropic": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
@@ -386,11 +386,34 @@
    "provider": "Anthropic",
    "ids": [
     "claude-2.0",
-    "claude-2.1",
+    "claude-2.1"
+   ],
+   "date": "2025-07-21",
+   "replacement": "claude-opus-4-8",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+  },
+  {
+   "provider": "Anthropic",
+   "ids": [
     "claude-3-sonnet-20240229"
    ],
    "date": "2025-07-21",
    "replacement": "claude-sonnet-5-5",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+  },
+  {
+   "provider": "Anthropic",
+   "ids": [
+    "claude-1.0",
+    "claude-1.1",
+    "claude-1.2",
+    "claude-1.3",
+    "claude-instant-1.0",
+    "claude-instant-1.1",
+    "claude-instant-1.2"
+   ],
+   "date": "2024-11-06",
+   "replacement": "claude-haiku-4-5-20251001",
    "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
   },
   {
@@ -489,6 +512,15 @@
    ],
    "date": "2026-08-10",
    "replacement": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-5.4-cyber"
+   ],
+   "date": "2026-10-01",
+   "replacement": "the most capable cyber model available to you",
    "source": "https://developers.openai.com/api/docs/deprecations"
   },
   {
@@ -671,7 +703,7 @@
     "o3-pro-2025-06-10"
    ],
    "date": "2026-12-11",
-   "replacement": "gpt-6.1-sol",
+   "replacement": "gpt-6.2-sol",
    "source": "https://developers.openai.com/api/docs/deprecations"
   },
   {
@@ -725,13 +757,21 @@
    "ids": [
     "gpt-realtime",
     "gpt-realtime-2025-08-28",
-    "gpt-4o-realtime",
-    "gpt-4o-mini-realtime",
-    "gpt-realtime-mini",
-    "gpt-realtime-mini-2025-12-15"
+    "gpt-4o-realtime"
    ],
    "date": "2027-01-20",
-   "replacement": "gpt-realtime-2.1 / gpt-realtime-2.1-mini",
+   "replacement": "gpt-realtime-2.1",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-realtime-mini",
+    "gpt-realtime-mini-2025-12-15",
+    "gpt-4o-mini-realtime"
+   ],
+   "date": "2027-01-20",
+   "replacement": "gpt-realtime-2.1-mini",
    "source": "https://developers.openai.com/api/docs/deprecations"
   },
   {
@@ -788,7 +828,7 @@
     "gpt-5.1-2025-11-13"
    ],
    "date": "2027-04-01",
-   "replacement": "gpt-6-sol",
+   "replacement": "gpt-6.2-sol",
    "source": "https://developers.openai.com/api/docs/deprecations"
   },
   {
@@ -799,6 +839,33 @@
    ],
    "date": "2027-04-01",
    "replacement": "gpt-6-luna",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-5.5-cyber-preview"
+   ],
+   "date": "2027-02-01",
+   "replacement": "the most capable cyber model available to you",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-realtime-2"
+   ],
+   "date": "2027-06-01",
+   "replacement": "gpt-realtime-2.1",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "provider": "OpenAI",
+   "ids": [
+    "gpt-live-1"
+   ],
+   "date": "2027-06-01",
+   "replacement": "gpt-live-1.1",
    "source": "https://developers.openai.com/api/docs/deprecations"
   },
   {
@@ -827,7 +894,7 @@
     "gemini-2.5-pro-preview-06-05"
    ],
    "date": "2025-12-02",
-   "replacement": "gemini-3.8-flash",
+   "replacement": "gemini-3.1-pro-preview",
    "source": "https://ai.google.dev/gemini-api/docs/deprecations"
   },
   {
@@ -842,7 +909,8 @@
   {
    "provider": "Google Gemini",
    "ids": [
-    "gemini-2.5-flash-preview-09-2025"
+    "gemini-2.5-flash-preview-09-2025",
+    "gemini-2.5-flash-preview-09-25"
    ],
    "date": "2026-02-17",
    "replacement": "gemini-3.6-flash",
@@ -895,6 +963,24 @@
    ],
    "date": "2025-12-09",
    "replacement": "gemini-3.8-live",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "embedding-2-preview"
+   ],
+   "date": "2026-08-10",
+   "replacement": "gemini-embedding-2",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "gemini-embedding-001"
+   ],
+   "date": "2028-05-14",
+   "replacement": "gemini-embedding-2",
    "source": "https://ai.google.dev/gemini-api/docs/deprecations"
   },
   {
@@ -991,7 +1077,7 @@
     "veo-3.0-fast-generate-preview"
    ],
    "date": "2025-11-12",
-   "replacement": "gemini-omni-1.2-flash",
+   "replacement": "gemini-omni-1.1-flash",
    "source": "https://ai.google.dev/gemini-api/docs/deprecations"
   },
   {
@@ -1002,7 +1088,7 @@
     "veo-2.0-generate-001"
    ],
    "date": "2026-06-30",
-   "replacement": "gemini-omni-1.2-flash",
+   "replacement": "gemini-omni-1.1-flash",
    "source": "https://ai.google.dev/gemini-api/docs/deprecations"
   },
   {
@@ -1014,34 +1100,7 @@
     "gemini-omni-flash-preview"
    ],
    "date": "2026-10-22",
-   "replacement": "gemini-omni-1.2-flash",
-   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
-  },
-  {
-   "provider": "Google Gemini",
-   "ids": [
-    "gemini-2.5-pro"
-   ],
-   "date": "2026-12-01",
-   "replacement": "gemini-3.8-flash (auto-routed after the date)",
-   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
-  },
-  {
-   "provider": "Google Gemini",
-   "ids": [
-    "gemini-2.5-flash"
-   ],
-   "date": "2026-12-01",
-   "replacement": "gemini-3.5-flash-lite (auto-routed after the date)",
-   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
-  },
-  {
-   "provider": "Google Gemini",
-   "ids": [
-    "gemini-omni-1.1-flash"
-   ],
-   "date": "2026-12-03",
-   "replacement": "gemini-omni-1.2-flash",
+   "replacement": "gemini-omni-1.1-flash",
    "source": "https://ai.google.dev/gemini-api/docs/deprecations"
   },
   {
@@ -1051,8 +1110,8 @@
     "gemini-2.5-flash-preview-tts",
     "gemini-2.5-pro-preview-tts"
    ],
-   "date": "2026-12-18",
-   "replacement": "gemini-3.8-flash-tts",
+   "date": "2026-11-17",
+   "replacement": "gemini-3.8-flash-tts / gemini-3.8-flash-lite-tts",
    "source": "https://ai.google.dev/gemini-api/docs/deprecations"
   },
   {
@@ -1067,9 +1126,10 @@
   {
    "provider": "Google Gemini",
    "ids": [
-    "gemini-2.5-flash-native-audio-preview-12-2025"
+    "gemini-2.5-flash-native-audio-preview-12-2025",
+    "gemini-3.1-flash-live-preview"
    ],
-   "date": "2027-03-31",
+   "date": "2026-11-17",
    "replacement": "gemini-3.8-live",
    "source": "https://ai.google.dev/gemini-api/docs/deprecations"
   },
@@ -1080,6 +1140,51 @@
    ],
    "date": "2027-05-07",
    "replacement": "gemini-3.5-flash-lite",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "gemini-2.5-computer-use-preview-10-2025"
+   ],
+   "date": "2026-07-28",
+   "replacement": "gemini-3.8-flash",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "gemini-robotics-er-1.5-preview"
+   ],
+   "date": "2026-04-30",
+   "replacement": "gemini-robotics-er-2-preview",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "gemini-robotics-er-1.6-preview"
+   ],
+   "date": "2026-08-31",
+   "replacement": "gemini-robotics-er-2-preview",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "deep-research-pro-preview-12-2025"
+   ],
+   "date": "2026-10-23",
+   "replacement": "deep-research-preview-04-2026",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations"
+  },
+  {
+   "provider": "Google Gemini",
+   "ids": [
+    "antigravity-preview-05-2026"
+   ],
+   "date": "2026-10-05",
+   "replacement": "antigravity-preview-09-2026",
    "source": "https://ai.google.dev/gemini-api/docs/deprecations"
   }
  ],
